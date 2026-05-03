@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel AI & Tech Monthly Report - April 2026</title>
+<style>
+:root {
+  --bg-primary: #0a0f1c;
+  --bg-secondary: #111827;
+  --bg-card: #1a2236;
+  --accent-blue: #3b82f6;
+  --accent-teal: #14b8a6;
+  --accent-purple: #8b5cf6;
+  --accent-orange: #f59e0b;
+  --accent-rose: #f43f5e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: #1e2d4a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  position: relative;
+  padding: 48px 24px 60px;
+  text-align: center;
+  background: linear-gradient(160deg, #0d1426 0%, #0a0f1c 60%, #0f1f35 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-brand { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 28px; }
+.hero-brand-name { font-size: 16px; font-weight: 700; color: #f1f5f9; letter-spacing: 0.5px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 100px;
+  font-size: 12px; font-weight: 500; color: #93c5fd;
+  margin-bottom: 24px;
+}
+.hero-title { font-size: clamp(28px, 5vw, 48px); font-weight: 700; background: linear-gradient(135deg, #f1f5f9 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 16px; }
+.hero-sub { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0 auto 32px; }
+.hero-meta { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.hero-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 8px; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+.section-header { display: flex; align-items: center; gap: 14px; margin: 60px 0 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+.section-icon { font-size: 22px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; flex-shrink: 0; }
+.section-icon.globe { background: rgba(59,130,246,0.12); }
+.section-icon.china { background: rgba(20,184,166,0.12); }
+.section-icon.trend { background: rgba(139,92,246,0.12); }
+.section-icon.invest { background: rgba(245,158,11,0.12); }
+.section-icon.logeek { background: rgba(244,63,94,0.12); }
+.section-title { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+.section-count { font-size: 12px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 2px 10px; border-radius: 100px; color: var(--text-muted); margin-left: auto; }
+.news-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px 32px; margin-bottom: 16px; position: relative; }
+.news-card::before { content: ''; position: absolute; top: 20px; left: -1px; width: 3px; height: 40px; border-radius: 0 3px 3px 0; }
+.news-card.globe::before { background: var(--accent-blue); }
+.news-card.china::before { background: var(--accent-teal); }
+.news-card.trend::before { background: var(--accent-purple); }
+.news-card.invest::before { background: var(--accent-orange); }
+.news-card.logeek::before { background: var(--accent-rose); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.card-number { font-size: 11px; font-weight: 600; color: var(--text-muted); font-family: monospace; letter-spacing: 0.5px; flex-shrink: 0; margin-top: 4px; }
+.card-title { font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 1.4; flex: 1; }
+.card-date { font-size: 11px; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 3px 10px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
+.card-meta { font-size: 13px; color: var(--accent-blue); margin-bottom: 14px; font-weight: 500; }
+.card-meta.china { color: var(--accent-teal); }
+.card-meta.trend { color: var(--accent-purple); }
+.card-meta.invest { color: var(--accent-orange); }
+.card-meta.logeek { color: var(--accent-rose); }
+.card-body { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.8; }
+.card-body strong { color: var(--text-primary); font-weight: 600; }
+.source-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #60a5fa; text-decoration: none; margin-right: 16px; }
+.source-link:hover { text-decoration: underline; }
+.editor-note { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px 32px; margin: 40px 0; position: relative; }
+.editor-note::before { content: ''; position: absolute; top: 20px; left: -1px; width: 3px; height: 40px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple)); }
+.editor-label { font-size: 12px; font-weight: 600; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
+.editor-text { font-size: 14.5px; color: var(--text-secondary); line-height: 1.9; }
+.footer { max-width: 860px; margin: 0 auto; padding: 0 20px 60px; }
+.footer-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px 32px; }
+.disclaimer-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.9; }
+.footer-note { text-align: center; font-size: 12px; color: var(--text-muted); padding-top: 20px; border-top: 1px solid var(--border-color); margin-top: 20px; }
+.footer-note a { color: #60a5fa; text-decoration: none; }
+a { color: #60a5fa; }
+a:hover { text-decoration: underline; }
+.hero-image {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(59,130,246,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.card-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.06);
+  padding: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.card-meta-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+.card-meta-logo img {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.06);
+  padding: 1px;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-brand">
+    <div style="font-size:14px;font-weight:700;color:#3dd6d0;letter-spacing:1px;">LOGEEK AI</div>
+    <div style="width:1px;height:24px;background:#ffffff22;"></div>
+    <div style="font-size:13px;color:#e2e8f0;">Logical Technology · Logeek AI</div>
+  </div>
+  <div class="hero-badge">⚡ AI Auto-Collected · Real-Time Web Search</div>
+  <div class="hero-title">Hotel AI & Tech<br>Monthly Report</div>
+  <div class="hero-sub">Global Hotel Group Tech Dynamics · China Digital Progress · International Tech Trends · Investment & Funding</div>
+  <div class="hero-image"><img src="header-image.png" alt="Hotel AI & Tech Monthly Report - April 2026"></div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📅 Issue 1 · April 2026</div>
+    <div class="hero-meta-item">🗓️ Coverage: Apr 1 – Apr 30, 2026</div>
+    <div class="hero-meta-item">📊 13 News Items</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Section 1: Global -->
+  <div class="section-header">
+    <div class="section-icon globe">🌍</div>
+    <div class="section-title">Global Hotel Group Tech Dynamics</div>
+    <div class="section-count">5 news items</div>
+  </div>
+
+  <div class="news-card globe">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">01</div>
+        <img class="card-logo" src="logos/hyatt.png" alt="Hyatt" onerror="this.style.display='none'">
+        <div class="card-title">Hyatt Deploys ChatGPT Enterprise Company-Wide</div>
+      </div>
+      <div class="card-date">2026-04-20</div>
+    </div>
+    <div class="card-meta"><span class="card-meta-logo"><img src="logos/hyatt.png" alt="" onerror="this.style.display='none'"></span> Hyatt | ChatGPT Enterprise | Full Deployment</div>
+    <div class="card-body">
+      Hyatt announced the deployment of <strong>ChatGPT Enterprise to all employees globally</strong>, covering marketing, finance, and customer experience departments. This makes Hyatt one of the first major hotel chains to operationalize AI at scale. The core logic is not headcount reduction, but <strong>staff efficiency improvement</strong>—freeing employees to focus on creating exceptional guest experiences. Practical applications include: frontline staff using AI to instantly retrieve guest preference history (e.g., last ordered drink), enabling "intelligent upselling" and highly personalized service. The key prerequisite is <strong>data centralization</strong>—the hotel industry sits on a "goldmine" of customer data, and AI's value lies in integrating data and acting on it in the background, ultimately delivering service that is "unseen, only felt."
+    </div>
+    <div>
+      <a class="source-link" href="https://skift.com/2026/04/20/hyatt-goes-all-in-on-ai/" target="_blank">🔗 Skift</a>
+      <a class="source-link" href="https://hospitalitytech.com/hyatt-chatgpt-enterprise-rollout" target="_blank">🔗 Hospitality Tech</a>
+    </div>
+  </div>
+
+  <div class="news-card globe">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">02</div>
+        <img class="card-logo" src="logos/marriott.png" alt="Marriott" onerror="this.style.display='none'">
+        <div class="card-title">Marriott India: AI to Enhance, Not Replace, Staff</div>
+      </div>
+      <div class="card-date">2026-04-09</div>
+    </div>
+    <div class="card-meta"><span class="card-meta-logo"><img src="logos/marriott.png" alt="" onerror="this.style.display='none'"></span> Marriott | Staff AI | HR Strategy</div>
+    <div class="card-body">
+      Marriott International APAC (excluding China) COO <strong>Neeraj Govil</strong> confirmed in a Skift interview that AI deployment in India focuses on <strong>enhancing employee productivity</strong>, not reducing headcount. Specific directions include: recruitment process automation, HR planning optimization, and automating high-frequency repetitive tasks—allowing staff to focus on guest experience. Marriott is simultaneously expanding in India; this move is also part of its strategy to address local hospitality talent shortages. Core insight: AI is changing internal management processes, but Marriott's goal is to <strong>improve productivity and employee retention</strong>.
+    </div>
+    <div>
+      <a class="source-link" href="https://skift.com/2026/04/09/marriott-india-ai-hospitality-staff/" target="_blank">🔗 Skift</a>
+    </div>
+  </div>
+
+  <div class="news-card globe">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">03</div>
+        <img class="card-logo" src="logos/hilton.png" alt="Hilton" onerror="this.style.display='none'">
+        <div class="card-title">Hilton Q1 2026: $383M Net Profit, Tech Enhancements</div>
+      </div>
+      <div class="card-date">2026-04-28</div>
+    </div>
+    <div class="card-meta"><span class="card-meta-logo"><img src="logos/hilton.png" alt="" onerror="this.style.display='none'"></span> Hilton | Digital Key | Auto Upgrade | Q1 Earnings</div>
+    <div class="card-body">
+      Hilton released Q1 2026 earnings: <strong>net profit $383M</strong>, adjusted EBITDA <strong>$901M</strong>, raised full-year outlook. Tech highlights: Hilton continues to strengthen its industry-leading <strong>Digital Key</strong> technology (enabling booking, check-in, room opening, and check-out all via mobile) and <strong>automatic free room upgrade</strong> functionality. Notably, in March 2026, Hilton also announced the new brand <strong>"Select by Hilton"</strong>, reaching an exclusive partnership with independent lifestyle brand YOTEL, continuing to expand its brand matrix.
+    </div>
+    <div>
+      <a class="source-link" href="https://stories.hilton.com/hilton-q1-2026-results" target="_blank">🔗 Hilton Official</a>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;border-radius:8px;overflow:hidden;border:1px solid var(--border-color);">
+      <thead><tr style="background:rgba(59,130,246,0.08);"><th style="padding:10px 14px;text-align:left;font-weight:600;color:#93c5fd;font-size:12px;border-bottom:1px solid var(--border-color);">Metric</th><th style="padding:10px 14px;text-align:left;font-weight:600;color:#93c5fd;font-size:12px;border-bottom:1px solid var(--border-color);">Q1 2026 Data</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">Diluted EPS</td><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">$1.66 (adj. $2.01)</td></tr>
+        <tr><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">Net Profit</td><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">$383M</td></tr>
+        <tr><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">Adj. EBITDA</td><td style="padding:10px 14px;color:var(--text-secondary);border-bottom:1px solid rgba(30,45,74,0.5);">$901M</td></tr>
+        <tr><td style="padding:10px 14px;color:var(--text-secondary);">RevPAR Growth</td><td style="padding:10px 14px;color:var(--text-secondary);">+3.6% (currency-neutral)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="news-card globe">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">04</div>
+        <img class="card-logo" src="logos/minorhotels.png" alt="Minor Hotels" onerror="this.style.display='none'">
+        <div class="card-title">Minor Hotels: Building AI Platform from Scratch with Google Cloud</div>
+      </div>
+      <div class="card-date">2026-04-09</div>
+    </div>
+    <div class="card-meta"><span class="card-meta-logo"><img src="logos/minorhotels.png" alt="" onerror="this.style.display='none'"></span> Minor Hotels | Google Cloud | Data Platform</div>
+    <div class="card-body">
+      Asian hotel chain <strong>Minor Hotels</strong> (640+ hotels, 12 brands) announced it is building an entirely new global data and AI platform from scratch, partnering with <strong>Google Cloud, Salesforce, and OneTrust</strong>. Chief Commercial Officer Ian Di Tullio noted: "Many hotel groups are layering AI onto systems not designed for real-time data, which limits speed and effectiveness." Unlike competitors patching AI onto legacy tech stacks, Minor chose a <strong>"clean infrastructure" strategy</strong> to support real-time data processing and faster iteration. Full deployment planned by <strong>end of 2026</strong>.
+    </div>
+    <div>
+      <a class="source-link" href="https://skift.com/2026/04/09/minor-hotels-ai-stack-personalisation/" target="_blank">🔗 Skift</a>
+    </div>
+  </div>
+
+  <div class="news-card globe">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">05</div>
+        <img class="card-logo" src="logos/skift.png" alt="Skift" onerror="this.style.display='none'">
+        <div class="card-title">Skift: AI Efficiency Now Core to Hotel Earnings Narrative</div>
+      </div>
+      <div class="card-date">2026-04-23</div>
+    </div>
+    <div class="card-meta"><span class="card-meta-logo"><img src="logos/skift.png" alt="" onerror="this.style.display='none'"></span> Skift | Earnings Analysis | AI Efficiency</div>
+    <div class="card-body">
+      Skift published its Q1 2026 hotel earnings season preview, with the core judgment: <strong>AI and tech efficiency are no longer optional—they are part of the core narrative</strong>. Investors care not only about RevPAR recovery (+3.6%), but also about how companies use AI to cut costs and optimize staffing. Analysts will focus on executive statements about how AI improves efficiency and its impact on staffing levels. The article also noted that US mid-scale and upscale hotels turned positive for the first time since 2024, showing an overall recovery trend.
+    </div>
+    <div>
+      <a class="source-link" href="https://skift.com/2026/04/23/hotel-earnings-preview-q1-2026/" target="_blank">🔗 Skift</a>
+    </div>
+  </div>
+
+  <!-- Section 2: China -->
+  <div class="section-header">
+    <div class="section-icon china">🇨🇳</div>
+    <div class="section-title">China Hotel Group Tech Dynamics</div>
+    <div class="section-count">3 news items</div>
+  </div>
+
+  <div class="news-card china">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">06</div>
+        <img class="card-logo" src="logos/delonix.png" alt="Delonix" onerror="this.style.display='none'">
+        <div class="card-title">Delonix Group Launches "Magic Lamp AI" Super Employee</div>
+      </div>
+      <div class="card-date">2026-04-01</div>
+    </div>
+    <div class="card-meta china"><span class="card-meta-logo"><img src="logos/delonix.png" alt="" onerror="this.style.display='none'"></span> Delonix | Magic Lamp AI | Strategic Launch</div>
+    <div class="card-body">
+      Delonix Group held its 2026 Strategic Launch on March 30 (news published April 1). Chairman <strong>Zheng Nanyan</strong> announced two core products: <strong>"Magic Lamp AI" Super Employee</strong> (within the BaDaBu APP): transforms vague service requests into trackable, decisionable, and optimizable data tasks, forming a complete digital service loop from demand sensing → intelligent dispatch → human execution → data feedback. <strong>"Heavenly Stems" Customer Experience Evolution Model</strong>: a sustainable iterative experience system that breaks physical service boundaries and achieves bidirectional value improvement for consumers and investors. Zheng's core view: <strong>"Ten years ago we used steel and concrete to build a physical space empire to shelter people from wind and rain. In the next decade, we must use digital neurons to rebuild emotional connections and service resonance with consumers."</strong>
+    </div>
+    <div>
+      <a class="source-link" href="https://www.delonix.group/ai-restructuring-ecosystem" target="_blank">🔗 Delonix Official</a>
+      <a class="source-link" href="https://finance.sina.com.cn/delonix-ai-restructuring" target="_blank">🔗 Sina Finance</a>
+    </div>
+  </div>
+
+  <div class="news-card china">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">07</div>
+        <img class="card-logo" src="logos/homeinns.png" alt="BTG Home Inn" onerror="this.style.display='none'">
+        <div class="card-title">BTG Home Inn: AI Accelerating 10 Management Trends</div>
+      </div>
+      <div class="card-date">2026-04</div>
+    </div>
+    <div class="card-meta china"><span class="card-meta-logo"><img src="logos/homeinns.png" alt="" onerror="this.style.display='none'"></span> BTG Home Inn | Sun Jian | Product Strategy</div>
+    <div class="card-body">
+      BTG Home Inn Hotel Group held its 2026 "Product Power" Cooperative Development Exchange in Xi'an, with 350+ investors, industry experts, and supply chain partners attending. CEO <strong>Sun Jian</strong> analyzed market trends from three dimensions: "Heaven, Earth, and People." The 2026 core strategy is <strong>"open good stores, open more stores,"</strong> focusing on standard managed brands. Industry expert Jin Yong shared <strong>10 management trends accelerated by AI</strong>, covering experience replacement, cost transparency, and delivery cycle compression. The conference also introduced an ESG Special Contribution Award for the first time, marking ESG's upgrade from "encouraged" to "preferred."
+    </div>
+    <div>
+      <a class="source-link" href="https://www.traveldaily.cn/article/2026-btg-home-inn-product-power" target="_blank">🔗 TravelDaily</a>
+    </div>
+  </div>
+
+  <div class="news-card china">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">08</div>
+        <img class="card-logo" src="https://logo.clearbit.com/jinjianghotels.com" alt="Jin Jiang" onerror="this.style.display='none'">
+        <div class="card-title">Jin Jiang Opens Dual-Brand Flagship with JINTELL AI</div>
+      </div>
+      <div class="card-date">2026-04-10</div>
+    </div>
+    <div class="card-meta china"><span class="card-meta-logo"><img src="https://logo.clearbit.com/jinjianghotels.com" alt="" onerror="this.style.display='none'"></span> Jin Jiang | JINTELL AI | Dual Brand</div>
+    <div class="card-body">
+      Jin Jiang Hotel (China) opened its first high-end + mid-upper-end "dual-brand" direct flagship store (Radisson RED + Jin Jiang Metropolo 3.0) in Chengdu Chenghua District, also announced as Jin Jiang Hotel Chengdu's "Digital Experience Showcase Store." Tech configuration includes: <strong>JINTELL AI Voice System</strong> (self-developed): linked to smart cabinets and robots; Radisson RED (171 rooms): full smart room control; Jin Jiang Metropolo (168 rooms): smart control system; "Da Zhang Gui" + self-check-in kiosks: improving front desk registration efficiency.
+    </div>
+    <div>
+      <a class="source-link" href="https://www.sygcnews.com.cn/jinjiang-chengdu-dual-brand-flagship" target="_blank">🔗 Business Observer</a>
+    </div>
+  </div>
+
+  <!-- Section 3: Tech Trends -->
+  <div class="section-header">
+    <div class="section-icon trend">📡</div>
+    <div class="section-title">International Tech Trends</div>
+    <div class="section-count">2 news items</div>
+  </div>
+
+  <div class="news-card trend">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">09</div>
+        <img class="card-logo" src="https://logo.clearbit.com/hotelkey.com" alt="HotelKey" onerror="this.style.display='none'">
+        <div class="card-title">HotelKey Launches GuestKey: AI-Powered Guest Experience Platform</div>
+      </div>
+      <div class="card-date">2026-04-09</div>
+    </div>
+    <div class="card-meta trend"><span class="card-meta-logo"><img src="https://logo.clearbit.com/hotelkey.com" alt="" onerror="this.style.display='none'"></span> HotelKey | AI Platform | Self Check-in</div>
+    <div class="card-body">
+      US cloud PMS platform <strong>HotelKey</strong> launched <strong>GuestKey</strong>—an AI-driven guest experience platform that unifies self-check-in kiosks, digital keys, and automated messaging into one solution. Core value: <strong>simplify the check-in process, reduce front desk workload, and enhance guest experience</strong>. The platform's launch marks the acceleration of a trend: hotel PMS is evolving from a "back-office tool" to a "full-journey guest operating system."
+    </div>
+    <div>
+      <a class="source-link" href="https://www.hotelmanagement-network.com/hotelkey-introduces-guestkey" target="_blank">🔗 Hotel Management</a>
+    </div>
+  </div>
+
+  <div class="news-card trend">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">10</div>
+        <img class="card-logo" src="logos/skift.png" alt="Skift" onerror="this.style.display='none'">
+        <div class="card-title">Skift Asia Forum: 64% of APAC Travelers Use AI for Trip Planning</div>
+      </div>
+      <div class="card-date">2026-04-27</div>
+    </div>
+    <div class="card-meta trend"><span class="card-meta-logo"><img src="logos/skift.png" alt="" onerror="this.style.display='none'"></span> Skift | Asia Forum | AI Travel Planning</div>
+    <div class="card-body">
+      Skift Asia Forum 2026 was held in Bangkok on April 28-29. Pre-event data released: Booking.com APAC head <strong>Laura Houldsworth</strong> disclosed that <strong>64% of APAC travelers have used AI to plan trips</strong>. Forum topics included: the gap between AI strategy and execution, data infrastructure integration, Asian super app layout, and the battle for high-end travelers. APAC hotel executives participated extensively. <strong>"How to move AI strategy from PPT to operations"</strong> became a consensus-level topic.
+    </div>
+    <div>
+      <a class="source-link" href="https://skift.com/2026/04/27/64-percent-apac-travelers-use-ai/" target="_blank">🔗 Skift</a>
+    </div>
+  </div>
+
+  <!-- Section 4: Investment -->
+  <div class="section-header">
+    <div class="section-icon invest">💰</div>
+    <div class="section-title">Investment & Funding</div>
+    <div class="section-count">1 news item</div>
+  </div>
+
+  <div class="news-card invest">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">11</div>
+        <img class="card-logo" src="logos/abode.png" alt="Abode Worldwide" onerror="this.style.display='none'">
+        <div class="card-title">Hospitality Tech Investment Index: 40 Companies Raised $1B+</div>
+      </div>
+      <div class="card-date">2026-04-13</div>
+    </div>
+    <div class="card-meta invest"><span class="card-meta-logo"><img src="logos/abode.png" alt="" onerror="this.style.display='none'"></span> $1B+ | Mews | PMS & AI</div>
+    <div class="card-body">
+      Abode Worldwide released the <strong>"2026 Hospitality Tech Investment Index,"</strong> tracking 12 months (Apr 2025 – Mar 2026): <strong>40 companies raised over $1 billion combined</strong>. Top 3 individual raises:
+      <ul style="margin:10px 0 10px 20px;color:var(--text-secondary);line-height:2;">
+        <li><strong>Mews</strong> (Netherlands, PMS platform): <strong>$300M Series D</strong> (led by EQT Growth), Jan 2026</li>
+        <li><strong>Kindred</strong> (US): <strong>$85M Series C</strong> (Index Ventures), Feb 2026</li>
+        <li><strong>Limehome</strong> (Germany): <strong>EUR 75M</strong> (Cheyne Capital), Dec 2025</li>
+      </ul>
+      <strong>Capital flow:</strong> PMS & AI platforms: <strong>$408.1M</strong> (highest, 7 companies); Guest experience AI platforms: <strong>$152.6M</strong> (incl. Canary Technologies $80M Series D, Duve $60M Series B). Canary research shows: <strong>71%</strong> of hotel professionals believe AI is having a significant or transformative impact; <strong>85%</strong> plan to allocate at least 5% of IT budget to AI tools in 2026.
+    </div>
+    <div>
+      <a class="source-link" href="https://www.abodeworldwide.com/hospitality-tech-investment-index-2026" target="_blank">🔗 Abode Worldwide</a>
+      <a class="source-link" href="https://hospitalitynet.org/hospitality-tech-topped-1-billion" target="_blank">🔗 Hospitality Net</a>
+    </div>
+  </div>
+
+  <!-- Section 5: Logeek AI -->
+  <div class="section-header">
+    <div class="section-icon logeek">✦</div>
+    <div class="section-title">Logeek AI Updates</div>
+    <div class="section-count">2 news items</div>
+  </div>
+
+  <div class="news-card logeek">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">12</div>
+        <div class="card-logo" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#f43f5e;background:rgba(244,63,94,0.12);padding:0;">L</div>
+        <div class="card-title">Logeek AI Partners with Dunhuang City</div>
+      </div>
+      <div class="card-date">2026-04-13</div>
+    </div>
+    <div class="card-meta logeek"><span class="card-meta-logo"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-size:9px;font-weight:800;color:#f43f5e;background:rgba(244,63,94,0.12);">L</span></span> Logeek AI | Dunhuang | Cultural Tourism</div>
+    <div class="card-body">
+      On April 8, 2026, the Dunhuang Exhibition (Hangzhou) Promotion Conference was held in Hangzhou. Logeek AI signed the <strong>Silk Road (Dunhuang) Convention Alliance Cooperation Agreement</strong> with Dunhuang City Culture & Tourism Bureau and Dunhuang Guangzhi Media. The conference coincided with the conclusion of the National Service Industry Conference (April 7-8), where "cultural tourism & sports service innovation" was explicitly written into national strategy, and the digital-intelligent transformation of the service industry was upgraded to a key national direction.
+      <br><br>
+      Logeek AI believes: Dunhuang has both high-density cultural content, multi-level tourist experiences, and complex real-world operating systems—making it a <strong>natural testbed for verifying "whether AI can truly enter the cultural tourism execution layer."</strong> Future possibilities include: one entry point for all information and service access, real-time generated experience paths, automatically dispatched service requests (guided tours/transfers/ticketing in one step), and content transforming from being told to being interactive and generative. AI will not replace culture, but will change how culture is understood and experienced.
+    </div>
+    <div>
+      <a class="source-link" href="https://mp.weixin.qq.com/logeek-dunhuang-ai-agent" target="_blank">🔗 Logeek AI WeChat</a>
+    </div>
+  </div>
+
+  <div class="news-card logeek">
+    <div class="card-top">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
+        <div class="card-number">13</div>
+        <div class="card-logo" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#f43f5e;background:rgba(244,63,94,0.12);padding:0;">L</div>
+        <div class="card-title">Logeek AI × Tencent Cloud × Macau Poly: AI Session for Macau's 6 Major Resorts</div>
+      </div>
+      <div class="card-date">2026-04-16</div>
+    </div>
+    <div class="card-meta logeek"><span class="card-meta-logo"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-size:9px;font-weight:800;color:#f43f5e;background:rgba(244,63,94,0.12);">L</span></span> Logeek AI | Tencent Cloud | Macau Resorts</div>
+    <div class="card-body">
+      On April 16, Logeek AI, together with <strong>Tencent Cloud Hong Kong-Macau Team</strong> and <strong>Macau Poly Consulting</strong>, held a hotel industry AI closed-door exchange session at <strong>Altira Macau 37F</strong>. <strong>IT management from all 6 major resort groups in Macau attended.</strong> Tencent Cloud Hong Kong-Macau GM Steven Choi and Senior Architect Leon Zhang analyzed local market pain points and the OpenClaw technical architecture. Logeek AI founder Gao Jiahui shared mainland hotel Agent product large-scale deployment experience.
+      <br><br>
+      Logeek AI proposed the <strong>"Augmented Semi-Self-Service Architecture"</strong> at the event, systematically adapted to Macau's unique challenges including data residency compliance and legacy system integration. <strong>Key metrics: 70%+ high-frequency inquiry auto-resolution rate, 98%+ Q&A accuracy, sub-5-second response time.</strong> The three parties' positioning is clear—Tencent provides the AI foundation, Poly deepens local relationships, and Logeek AI contributes vertical scenario experience. <strong>"The AI tipping point for Macau's hotel industry has arrived."</strong>
+    </div>
+    <div>
+      <a class="source-link" href="https://mp.weixin.qq.com/logeek-macau-ai-tipping-point" target="_blank">🔗 Logeek AI WeChat</a>
+    </div>
+  </div>
+
+  <!-- Editor's Note -->
+  <div class="editor-note">
+    <div class="editor-label">✍️ Editor's Note</div>
+    <div class="editor-text">
+      <p style="margin-bottom:16px;">Looking back over the past six months, one trend is irreversible: <strong>global hotel AI is moving comprehensively from "product demos" to "scaled operations."</strong></p>
+      <p style="margin-bottom:16px;">On the international battlefield, all five major hotel groups had launched AI planning tools by early this year—Accor was first with AI Travel Companion in Q3 2025, Hyatt and IHG followed in Q4, Marriott announced AI deployment in February, and Hilton launched AI Planner in March. By April, Hyatt went further, pushing ChatGPT Enterprise to all global employees—this is not a pilot by the tech department, but a company-wide campaign. Minor Hotels chose to build a data platform from scratch rather than patch AI onto legacy systems, signaling that top players realize: in the AI era, <strong>underlying data architecture is the true moat.</strong></p>
+      <p style="margin-bottom:16px;">The China battlefield is also accelerating. Huazhu and Tencent's joint "HuaXiao AI" announced deployment to 3,200+ stores in March, building 38 exclusive workflows with 70% high-frequency problem auto-resolution—the largest known intelligent agent batch deployment in the hotel industry. Delonix launched "Magic Lamp AI" in April, doing deep vertical cultivation around service process restructuring; Jin Jiang opened a digital showcase store in Chengdu, with JINTELL AI voice system linking whole-house intelligence.</p>
+      <p style="margin-bottom:16px;">In Macau, the world's highest-density hotel market, the AI tipping point also arrived this month. On April 16, Logeek AI co-hosted a closed-door session with Tencent Cloud, where <strong>IT leadership from all six resort groups attended</strong>—this is not only a small step for Logeek AI, but a signal that Macau's hotel industry is shifting from "watching" to "acting." The "Augmented Semi-Self-Service Architecture" we proposed is a landing path tailored for Macau's unique challenges of data compliance and fragmented legacy systems.</p>
+      <p>As a practitioner, what I see is not just each company's product cadence, but <strong>two distinctly different paths diverging:</strong> one is "horizontal spread"—using generic AI tools to cover as many scenarios and stores as possible; the other is "vertical depth"—perfecting the granularity of one scenario to the extreme, making the service process itself into computable and optimizable data flows. Logeek AI is taking the latter path. We believe that <strong>whoever defines the granularity of the scenario defines the ceiling of value.</strong> This path is slower, but reaches further.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-box">
+    <div class="disclaimer-text" style="margin-bottom:20px;">
+      <strong style="color:#93c5fd;">⚠️ Disclaimer:</strong> This report is automatically collected, organized, and published by Logeek AI's AI system. Each news item includes original source links for verification. This report is for industry reference only. Logeek AI makes no express or implied warranties regarding the accuracy, completeness, or suitability of the information contained herein. Readers should form their own judgments and should not rely solely on this report for any business or investment decisions.
+    </div>
+    <div class="footer-note">
+      Sources: Publicly accessible industry media & official press releases · Produced by <strong>Logeek AI</strong><br>
+      Next issue: End of May 2026
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
